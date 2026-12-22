@@ -103,6 +103,27 @@ main{flex:1;display:flex;flex-direction:column}
 .spec li.espera{opacity:.45}
 .spec li.espera::before{content:"○";color:inherit}
 
+/* cases */
+.cases{background:var(--areia)}
+.nota{margin-top:14px;font-size:19px}
+.caso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--branco);border-radius:28px;overflow:hidden;margin-top:28px}
+.quadro{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:16px;line-height:1.4}
+.verde{background:var(--mar)}.coral{background:var(--caju)}
+.quadro small{font-size:14px;margin-top:6px}
+.regra{background:var(--tinta);color:var(--branco);border-radius:18px;padding:16px 20px}
+.regra b{color:var(--sol);font-weight:700}
+.seta{align-self:center;width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.balao{background:var(--branco);border-radius:18px;padding:12px 18px;max-width:88%}
+.balao b{display:block;font-size:14px}
+.balao.eu{align-self:flex-end;background:var(--areia);border-bottom-right-radius:4px}
+.balao.ela{align-self:flex-start;border-bottom-left-radius:4px}
+.texto{padding:clamp(24px,3.4vw,48px)}
+.texto h3{font:400 clamp(25px,2.6vw,34px)/1.12 var(--titulo);text-wrap:balance}
+.texto dl{margin:20px 0 0;display:grid;gap:14px}
+.texto dt{font-weight:700}
+.texto dd{margin:0}
+.texto .fim{background:var(--sol);border-radius:18px;padding:16px 20px}
+
 /* experiência */
 .exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:14px clamp(24px,5vw,72px);padding:30px 0;border-top:3px solid var(--tinta)}
 .exp .quando{font-weight:500}
@@ -136,10 +157,12 @@ main{flex:1;display:flex;flex-direction:column}
 .links span span{display:block;font-weight:400;font-size:16px}
 footer{background:var(--tinta);color:var(--branco);padding:24px max(5vw,18px);text-align:center;font-size:15px}
 
-@media(max-width:860px){
+@media(max-width:1120px){
   .nav .in{flex-wrap:wrap;gap:6px 14px}
   .lista{order:1;width:100%;overflow-x:auto;scrollbar-width:none;gap:2px}
   .lista a{flex:none;font-size:15px;padding:10px 12px}
+}
+@media(max-width:860px){
   .skills .bug{right:5%!important}
   .band>.bug{top:2px!important}
   .hero{min-height:0}
@@ -147,7 +170,7 @@ footer{background:var(--tinta);color:var(--branco);padding:24px max(5vw,18px);te
   .cena>svg{inset:auto;width:900px;height:500px;bottom:0;right:max(-79px,calc(50vw - 360px));max-width:none}
   .hero .fala{padding-bottom:44px}
   .fala .txt{max-width:none}
-  .sobre,.cols,.exp,.papo{grid-template-columns:minmax(0,1fr)}
+  .sobre,.cols,.exp,.papo,.caso{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:640px) and (max-width:860px){.cena>svg{width:100%;height:auto;right:0;bottom:0}.cena{height:auto;aspect-ratio:1440/640}}
 @media(prefers-reduced-motion:reduce){#aviso{transition:none}.btn:hover,.links a:hover{transform:none}}
@@ -179,6 +202,7 @@ footer{background:var(--tinta);color:var(--branco);padding:24px max(5vw,18px);te
     <a href="#inicio">Início</a>
     <a href="#sobre">Sobre</a>
     <a href="#skills">Skills</a>
+    <a href="#cases">Cases</a>
     <a href="#experiencia">Experiência</a>
     <a href="#formacao">Formação</a>
     <a href="#contato">Contato</a>
@@ -279,6 +303,48 @@ footer{background:var(--tinta);color:var(--branco);padding:24px max(5vw,18px);te
         <div class="spec"><h3>Produto e processo</h3><ul><li>Gestão de bugs e backlog</li><li>Planejamento de testes</li><li>Refinamento técnico</li><li>Documentação de produto</li><li>Roadmap</li><li>Metodologias ágeis</li><li>Jira</li><li>Qase</li></ul></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band cases aba" id="cases">
+  <div class="in">
+    <h2>Cases: como eu penso qualidade</h2>
+    <p class="nota">Trabalhos reais, com nomes e detalhes preservados por confidencialidade.</p>
+    <article class="caso">
+      <div class="quadro verde">
+        <div class="regra"><b>Se</b> o risco de churn subir<br><b>então</b> enviar o template de contato</div>
+        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 14l7 7 7-7"/></svg>
+        <div class="balao ela"><b>WhatsApp</b>Oi, Marina! Vi que faz um tempinho que a gente não conversa. Posso te ajudar?</div>
+        <small>Exemplo ilustrativo, com dados fictícios.</small>
+      </div>
+      <div class="texto">
+        <h3>Campanhas de WhatsApp direto da plataforma de CS</h3>
+        <dl>
+          <div><dt>Contexto</dt><dd>Em uma plataforma SaaS de Customer Success, os disparos seguiriam regras criadas a partir do perfil e dos dados de cada cliente, como KPIs e churn.</dd></div>
+          <div><dt>Problema</dt><dd>Faltava um canal mais rápido que o e-mail para falar com muitos clientes de uma vez, sem preencher dados um a um.</dd></div>
+          <div><dt>O que eu fiz</dt><dd>Montei a estratégia de testes e participei do refinamento, mapeando as opções que a feature precisava ter, como o envio de mídias. Para isso, estudei a documentação da Meta.</dd></div>
+          <div class="fim"><dt>Resultado</dt><dd>Uma feature que dispara campanhas e também cria e edita templates em tempo real, sem precisar acessar a Meta e aproveitando os dados que já estavam na plataforma.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="caso">
+      <div class="quadro coral">
+        <div class="balao ela"><b>Cliente</b>Oi! Aquela proposta ainda está valendo?</div>
+        <div class="balao eu"><b>Vendedor</b>Está, sim! Quer marcar uma conversa?</div>
+        <div class="balao ela"><b>Cliente</b>Quero! Pode ser na quinta?</div>
+        <div class="regra"><b>Gerência</b><br>Conversa registrada no CRM e disponível para auditoria</div>
+        <small>Exemplo ilustrativo, com dados fictícios.</small>
+      </div>
+      <div class="texto">
+        <h3>Chat de WhatsApp integrado a um CRM de vendas</h3>
+        <dl>
+          <div><dt>Contexto</dt><dd>Desenvolvimento de um novo produto de comunicação e bot de WhatsApp para um CRM.</dd></div>
+          <div><dt>Problema</dt><dd>Vendedores precisavam falar direto com o cliente, com os dados do CRM conectados, e a gerência precisava poder auditar essas conversas.</dd></div>
+          <div><dt>O que eu fiz</dt><dd>Atuei no refinamento, defini a estratégia de testes e automatizei a pipeline para incluir os testes.</dd></div>
+          <div class="fim"><dt>Resultado</dt><dd>Um novo canal de comunicação direta, com chat contínuo entre o time de vendas e o cliente.</dd></div>
+        </dl>
+      </div>
+    </article>
   </div>
 </section>
 
