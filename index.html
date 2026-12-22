@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amanda Moura</title>
+<meta name="description" content="Portfólio de Amanda Moura, Analista de QA e Produto em Natal, RN. Testes manuais, automação com Cypress, SQL, NoSQL e visão de cliente.">
+<meta property="og:title" content="Amanda Moura, Analista de QA e Produto">
+<meta property="og:description" content="Testes manuais, automação com Cypress e visão de cliente, direto de Natal, RN.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc928">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sol:#ffc928; --caju:#ff6654; --mar:#14b8a8; --tinta:#27134a; --areia:#ffe7ad; --branco:#fff;
+  --titulo:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --texto:"Outfit",system-ui,sans-serif;
+  --codigo:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--branco);color:var(--tinta);font:400 17px/1.6 var(--texto);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-family:var(--titulo);font-weight:400;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,72px)}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:21px;line-height:1.25;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:8px}
+.band{position:relative;overflow-x:clip;padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+
+/* abas */
+main{flex:1;display:flex;flex-direction:column}
+.aba{flex:1 0 auto;width:100%;scroll-margin-top:300px}
+.aba[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.abas .aba{animation:entra .25s ease-out}@keyframes entra{from{opacity:0}}}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:10;background:var(--sol);padding:8px max(5vw,18px)}
+.nav .in{display:flex;align-items:center;gap:20px}
+.nav a{text-decoration:none;font-weight:500}
+.lista{display:flex;gap:4px}
+.lista a{padding:9px 15px;border-radius:99px}
+.lista a:hover{background:#ffe08a}
+.lista a[aria-selected=true]{background:var(--branco);font-weight:700}
+.nav .marca{font:400 23px/1 var(--titulo);margin-right:auto}
+.placar{background:var(--tinta);color:var(--branco);border-radius:99px;padding:8px 16px;font-weight:500;font-size:15px;white-space:nowrap}
+.placar b{color:var(--sol)}
+
+/* abertura */
+.hero{position:relative;background:var(--sol);min-height:max(700px,52vw);overflow:hidden}
+.cena,.cena>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fala{position:relative;padding:clamp(28px,4vw,64px) max(5vw,18px)}
+.fala .txt{max-width:min(46vw,680px)}
+.fala p{font-size:clamp(18px,1.45vw,23px);line-height:1.5;margin:16px 0 24px;max-width:27em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:99px;background:var(--tinta);color:var(--branco);font:700 17px/1.2 var(--texto);text-decoration:none;border:3px solid var(--tinta);cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.vazio{background:transparent;color:var(--tinta)}
+
+/* bugs */
+.bug{position:absolute;z-index:3;width:60px;height:60px;padding:6px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bug svg{width:100%;height:100%;display:block;transform:rotate(var(--r,0deg))}
+.bug.ok{cursor:default}
+.bug.ok .bicho{display:none}
+.bug:not(.ok) .feito{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .bug:not(.ok){animation:anda 5s ease-in-out infinite alternate}
+  @keyframes anda{0%,15%{transform:none}50%{transform:translate(10px,-5px) rotate(9deg)}85%,100%{transform:translate(20px,2px) rotate(-6deg)}}
+}
+#aviso{position:fixed;z-index:20;left:50%;bottom:20px;transform:translate(-50%,160%);width:min(440px,calc(100vw - 32px));background:var(--tinta);color:var(--branco);border-radius:20px;padding:16px 22px;transition:transform .3s;visibility:hidden}
+#aviso.on{transform:translate(-50%,0);visibility:visible}
+#aviso b{display:block;color:var(--sol)}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.sobre .txt p{margin-top:20px;font-size:19px;max-width:34em}
+.jeito li{padding:20px 24px;border-radius:26px;margin-bottom:12px}
+.jeito li:nth-child(1){background:var(--sol);border-bottom-left-radius:4px;margin-right:8%}
+.jeito li:nth-child(2){background:var(--caju);border-bottom-right-radius:4px;margin-left:8%}
+.jeito li:nth-child(3){background:var(--mar);border-bottom-left-radius:4px;margin-right:8%}
+.jeito li:nth-child(4){background:var(--areia);border-bottom-right-radius:4px;margin-left:8%}
+.jeito h3{font:400 24px/1.2 var(--titulo)}
+
+/* skills */
+.skills{background:var(--mar)}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.topo p{max-width:34em;margin-top:12px;font-size:19px}
+.painel{background:var(--tinta);color:var(--branco);border-radius:24px;overflow:hidden}
+.barra{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:16px clamp(18px,3vw,36px);background:#3a2166;font:400 15px/1.5 var(--codigo)}
+.barra .passou{color:#7ff0c8;font-weight:700}
+.trilho{height:6px;background:#3a2166}
+.trilho i{display:block;height:100%;width:100%;background:#7ff0c8}
+.specs{columns:3 280px;column-gap:36px;padding:clamp(20px,3vw,36px)}
+.spec{break-inside:avoid;padding-bottom:28px}
+.spec h3{color:var(--sol);margin-bottom:8px}
+.spec li{padding:3px 0 3px 28px;position:relative}
+.spec li::before{content:"✓";position:absolute;left:0;color:#7ff0c8;font:700 16px/1.6 var(--codigo)}
+.spec li.espera{opacity:.45}
+.spec li.espera::before{content:"○";color:inherit}
+
+/* experiência */
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:14px clamp(24px,5vw,72px);padding:30px 0;border-top:3px solid var(--tinta)}
+.exp .quando{font-weight:500}
+.exp .onde{font:400 27px/1.15 var(--titulo)}
+.exp p{margin-top:8px;max-width:42em}
+.exp .usa{font-weight:500}
+.agora{display:inline-block;background:var(--sol);border-radius:99px;padding:2px 12px;font-weight:700;font-size:15px;margin-top:8px}
+.trab h2{margin-bottom:36px}
+
+/* formação */
+.form{background:var(--sol)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,88px);margin-top:36px}
+.cols h3{font:400 27px/1.2 var(--titulo);margin-bottom:10px}
+.cols li{padding:14px 0;border-top:2px solid var(--tinta)}
+.cols li b{display:block;line-height:1.35}
+.cursos li{display:flex;justify-content:space-between;gap:18px}
+.cursos li span:last-child{white-space:nowrap}
+
+/* contato */
+.contato{background:var(--caju)}
+.papo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:center}
+.foto{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
+.foto::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sol);transform:translate(-5%,5%)}
+.foto img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--tinta)}
+.papo p{font-size:20px;max-width:28em;margin:16px 0 26px}
+.links{display:grid;gap:12px;max-width:460px}
+.links a{display:flex;align-items:center;gap:16px;min-height:68px;padding:10px 22px;border-radius:22px;background:var(--branco);text-decoration:none;font-weight:700;font-size:19px;line-height:1.3}
+.links a:first-child{background:var(--tinta);color:var(--branco)}
+.links a:hover{transform:translateY(-2px)}
+.links svg{width:30px;height:30px;flex:none;fill:currentColor}
+.links span span{display:block;font-weight:400;font-size:16px}
+footer{background:var(--tinta);color:var(--branco);padding:24px max(5vw,18px);text-align:center;font-size:15px}
+
+@media(max-width:860px){
+  .nav .in{flex-wrap:wrap;gap:6px 14px}
+  .lista{order:1;width:100%;overflow-x:auto;scrollbar-width:none;gap:2px}
+  .lista a{flex:none;font-size:15px;padding:10px 12px}
+  .skills .bug{right:5%!important}
+  .band>.bug{top:2px!important}
+  .hero{min-height:0}
+  .cena{position:relative;inset:auto;height:350px;overflow:hidden}
+  .cena>svg{inset:auto;width:900px;height:500px;bottom:0;right:max(-79px,calc(50vw - 360px));max-width:none}
+  .hero .fala{padding-bottom:44px}
+  .fala .txt{max-width:none}
+  .sobre,.cols,.exp,.papo{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:640px) and (max-width:860px){.cena>svg{width:100%;height:auto;right:0;bottom:0}.cena{height:auto;aspect-ratio:1440/640}}
+@media(prefers-reduced-motion:reduce){#aviso{transition:none}.btn:hover,.links a:hover{transform:none}}
+@media(max-width:860px){.foto{width:min(70%,300px)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bug" viewBox="0 0 60 60">
+    <g class="bicho">
+      <path d="M17 24 6 18M15 34H3M18 43 8 52M43 24l11-6M45 34h12M42 43l10 9M25 13 19 4M35 13l6-9" fill="none" stroke="#27134a" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="30" cy="17" r="9" fill="#27134a"/>
+      <ellipse cx="30" cy="35" rx="16" ry="18" fill="currentColor"/>
+      <path d="M30 17a16 18 0 0 1 0 36z" fill="#27134a" opacity=".2"/>
+      <path d="M30 17v36" stroke="#27134a" stroke-width="2.5"/>
+      <g fill="#27134a"><circle cx="22" cy="29" r="3"/><circle cx="38" cy="29" r="3"/><circle cx="22" cy="41" r="3"/><circle cx="38" cy="41" r="3"/></g>
+      <circle cx="26.500" cy="14" r="2" fill="#fff"/><circle cx="33.500" cy="14" r="2" fill="#fff"/>
+    </g>
+  </symbol>
+  <symbol id="feito" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="24" fill="#27134a"/><path d="m19 31 8 8 15-17" fill="none" stroke="#7ff0c8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Principal"><div class="in">
+  <a class="marca" href="#inicio">Amanda Moura</a>
+  <div class="lista" id="lista">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#skills">Skills</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <span class="placar">Bugs achados: <b id="placar">0/5</b></span>
+</div></nav>
+
+<main>
+<section class="hero aba" id="inicio">
+  <div class="cena">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Praia de Natal ao entardecer, com jangada, Morro do Careca e um notebook na areia rodando testes">
+      <defs>
+        <linearGradient id="gsol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5470"/><stop offset="1" stop-color="#ff8a45"/></linearGradient>
+        <linearGradient id="gmar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c9aa0"/><stop offset="1" stop-color="#2fd0b4"/></linearGradient>
+        <linearGradient id="gareia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedc2"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+        <clipPath id="cmorro"><path id="pm" d="M1090 524c50-14 70-92 128-140 50-42 104-62 160-54 40 6 62 22 82 34v160z"/></clipPath>
+      </defs>
+      <circle cx="1000" cy="372" r="215" fill="url(#gsol)"/>
+      <g fill="#fff3cf"><path transform="translate(90 -90)" d="M620 206c10-26 46-30 60-8 20-14 48 0 46 22H600c-2-8 8-16 20-14z"/><path d="M1240 150c12-30 54-34 70-8 22-16 54 0 52 26h-146c-2-10 10-20 24-18z"/></g>
+      <g clip-path="url(#cmorro)">
+        <path d="M1090 524c50-14 70-92 128-140 50-42 104-62 160-54 40 6 62 22 82 34v160z" fill="#2a9d5c"/>
+        <path d="M1090 524c50-14 70-92 128-140l30 60-40 90z" fill="#1d7f55"/>
+        <path d="M1318 334c22-6 44-6 62-2-10 60 22 120 50 196h-150c34-70 52-130 38-194z" fill="#ffedc2"/>
+        <path d="M1318 334l22-4c2 66-10 130-30 198h-30c34-70 52-130 38-194z" fill="#f0cd86"/>
+      </g>
+      <path d="M0 520h1440v200H0z" fill="url(#gmar)"/>
+      <g fill="#ffb27a" opacity=".85"><rect x="850" y="532" width="300" height="7" rx="3.500"/><rect x="890" y="552" width="190" height="7" rx="3.500"/><rect x="800" y="574" width="130" height="6" rx="3"/></g>
+      <g fill="#bff5e6" opacity=".7"><rect x="90" y="566" width="150" height="6" rx="3"/><rect x="330" y="600" width="210" height="6" rx="3"/><rect x="480" y="548" width="90" height="5" rx="2.500"/><rect x="1240" y="590" width="130" height="6" rx="3"/></g>
+      <!-- jangada -->
+      <g transform="translate(62)">
+        <path d="M690 566V352" stroke="#27134a" stroke-width="7" stroke-linecap="round"/>
+        <path d="M694 350c74 44 112 110 120 184-40 10-84 12-120 8 12-64 12-128 0-192z" fill="#fff"/>
+        <path d="M694 350c12 64 12 128 0 192 16 2 34 2 50 2 6-66-10-136-50-194z" fill="#e3daf5"/>
+        <path d="m744 476 16 17 27-34" fill="none" stroke="#14b8a8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M618 562h210c-6 18-18 26-34 26H650c-16 0-28-10-32-26z" fill="#b4482f"/>
+        <path d="M624 576h198c-6 8-16 12-28 12H650c-12 0-20-4-26-12z" fill="#7d2c2c"/>
+      </g>
+      <path d="M0 668c180-46 330-20 520-8 250 16 420-50 640-38 120 6 210 24 280 30v148H0z" fill="#d8fbf0"/>
+      <path d="M0 684c180-46 330-20 520-8 250 16 420-50 640-38 120 6 210 24 280 30v132H0z" fill="url(#gareia)"/>
+      <!-- notebook -->
+      <path d="M850 752h420l-60 26H900z" fill="#e0b25c"/>
+      <rect x="902" y="488" width="296" height="206" rx="16" fill="#27134a"/>
+      <rect x="914" y="500" width="272" height="182" rx="7" fill="#3a2166"/>
+      <g fill="#ff6654"><circle cx="932" cy="518" r="5"/></g><circle cx="948" cy="518" r="5" fill="#ffc928"/><circle cx="964" cy="518" r="5" fill="#7ff0c8"/>
+      <g font-family="JetBrains Mono,Menlo,monospace" font-size="19" fill="#fff">
+        <text x="960" y="560">manuais</text><text x="960" y="590">regressão</text><text x="960" y="620">E2E</text><text x="960" y="650">usabilidade</text>
+      </g>
+      <g fill="none" stroke="#7ff0c8" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="m932 554 6 6 10-12M932 584l6 6 10-12M932 614l6 6 10-12M932 644l6 6 10-12"/></g>
+      <path d="M902 690h296l54 54H848z" fill="#8f7cc0"/>
+      <path d="M922 698h256l24 24H898z" fill="#4b2f80"/>
+      <path d="M848 744h404v6c0 6-4 10-10 10H858c-6 0-10-4-10-10z" fill="#6a549f"/>
+    </svg>
+    <button class="bug" style="left:46%;bottom:7%;color:#ff6654;--r:70deg" data-b="0" aria-label="Capturar bug"></button>
+  </div>
+  <div class="fala"><div class="in"><div class="txt">
+    <h1>Oi, eu sou a Amanda, a&nbsp;usuária mais curiosa do seu produto</h1>
+    <p>Sou Analista de QA e Produto. Caço bugs, cuido da usabilidade e da segurança das informações e traduzo a conversa entre cliente e produto.</p>
+    <div class="btns">
+      <a class="btn" href="https://www.linkedin.com/in/amanda-moura-dev/" target="_blank" rel="noopener">Me chama no LinkedIn</a>
+      <a class="btn vazio" href="#skills">Ver minhas skills</a>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="band aba" id="sobre">
+  <button class="bug" style="right:4%;top:26px;color:#14b8a8;--r:-40deg" data-b="1" aria-label="Capturar bug"></button>
+  <div class="in sobre">
+    <div class="txt">
+      <h2>Potiguar, curiosa e apaixonada por TI</h2>
+      <p>Vivo imersa no universo da qualidade de software. Hoje cuido de qualidade e produto na Zxperience: organizo backlog, refino projetos com o time técnico, documento e testo apps novos.</p>
+      <p>Também tenho um olhar de Customer Experience: entendo como o cliente lida com as demandas do dia a dia e levo isso para cada teste que escrevo.</p>
+      <p>Gosto de aproximar produto, desenvolvimento e entrega, com automação ou sem ela.</p>
+    </div>
+    <ul class="jeito" aria-label="Meu jeito de trabalhar">
+      <li><h3>Comunicativa</h3>Aproximo produto, desenvolvimento e quem usa.</li>
+      <li><h3>Colaborativa</h3>Refino demandas junto com quem desenvolve.</li>
+      <li><h3>Ágil</h3>Metodologias ágeis fazem parte da minha rotina.</li>
+      <li><h3>Sempre aprendendo</h3>Faculdade de ADS em andamento e cursos de QA, front-end e CX.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band skills aba" id="skills">
+  <button class="bug" style="right:42%;top:24px;color:#ffc928;--r:100deg" data-b="2" aria-label="Capturar bug"></button>
+  <div class="in">
+    <div class="topo">
+      <div><h2>Skills que passam no teste</h2><p>O que uso ou já usei no trabalho e nos estudos.</p></div>
+      <button class="btn" id="rodar" type="button">Rodar os testes</button>
+    </div>
+    <div class="painel">
+      <div class="barra"><span>amanda.cy.js</span><span class="passou" id="total" role="status"></span></div>
+      <div class="trilho"><i id="prog"></i></div>
+      <div class="specs">
+        <div class="spec"><h3>Testes</h3><ul><li>Testes manuais</li><li>Testes funcionais</li><li>Teste de regressão</li><li>Teste exploratório</li><li>Teste de usabilidade (UX)</li><li>Teste de aceitação (UAT)</li><li>Teste de integrações</li><li>Teste de performance</li><li>Teste de sanidade</li></ul></div>
+        <div class="spec"><h3>Automação e API</h3><ul><li>Cypress</li><li>Selenium</li><li>Testes E2E</li><li>Postman</li><li>API REST</li></ul></div>
+        <div class="spec"><h3>Dados</h3><ul><li>SQL e PostgreSQL</li><li>NoSQL e MongoDB</li></ul></div>
+        <div class="spec"><h3>Código</h3><ul><li>JavaScript</li><li>React</li><li>Node.js</li><li>Python</li><li>CSS</li><li>Docker</li><li>Git e GitHub</li></ul></div>
+        <div class="spec"><h3>Produto e processo</h3><ul><li>Gestão de bugs e backlog</li><li>Planejamento de testes</li><li>Refinamento técnico</li><li>Documentação de produto</li><li>Roadmap</li><li>Metodologias ágeis</li><li>Jira</li><li>Qase</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band trab aba" id="experiencia">
+  <button class="bug" style="right:5%;top:40px;color:#ff6654;--r:-100deg" data-b="3" aria-label="Capturar bug"></button>
+  <div class="in">
+    <h2>Minha carreira em QA</h2>
+    <article class="exp">
+      <div><div class="onde">Zxperience</div><div class="quando">Desde nov. 2025</div><span class="agora">Trabalho atual</span></div>
+      <div><h3>Analista de Qualidade &amp; Produto Pleno</h3><p>Gerencio backlog, faço refinamento técnico, oriento projetos e apoio o time de desenvolvimento. Também crio a documentação e o roadmap do produto e testo apps novos, do exploratório ao UAT.</p></div>
+    </article>
+    <article class="exp">
+      <div><div class="onde">DEALERSPACE</div><div class="quando">Mar. a out. 2025</div></div>
+      <div><h3>Analista de QA, de Júnior III a Pleno I</h3><p>Promovida a Pleno depois de uma rodada de avaliações e feedbacks. Planejei e executei testes funcionais, não funcionais, de regressão e de usabilidade, além de refinar demandas e documentar.</p><p class="usa">Jira, Qase, Cypress, Postman, MongoDB e Docker</p></div>
+    </article>
+    <article class="exp">
+      <div><div class="onde">ZENVIA</div><div class="quando">Jan. 2024 a fev. 2025</div></div>
+      <div><h3>Analista de QA</h3><p>Cuidei de bugs, backlog e testes do SenseData, participando de novas features de mensageria, onboarding e jornada do cliente.</p><p class="usa">Cypress, Selenium, PostgreSQL e MongoDB</p></div>
+    </article>
+    <article class="exp">
+      <div><div class="onde">SenseData</div><div class="quando">Dez. 2023 a jan. 2024</div></div>
+      <div><h3>Analista de QA Júnior</h3><p>Onde comecei em QA. A empresa foi adquirida pela Zenvia, onde continuei no mesmo produto.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="band form aba" id="formacao">
+  <div class="in">
+    <h2>Estudar faz parte da rotina</h2>
+    <div class="cols">
+      <div><h3>Faculdade</h3><ul>
+        <li><b>Análise e Desenvolvimento de Sistemas</b>Estácio, 2025 a 2028</li>
+        <li><b>Ciência e Tecnologia</b>UFRN, 2022 a 2027</li>
+        <li><b>Políticas Públicas</b>UFRN, desde 2019. Fui bolsista de extensão no Lab Rural, em um projeto de apoio à pesca artesanal em Enxu Queimado.</li>
+      </ul></div>
+      <div><h3>Cursos</h3><ul class="cursos">
+        <li><span><b>Cypress: automatizando testes E2E</b>Alura</span><span>2024</span></li>
+        <li><span><b>JavaScript e HTML: lógica de programação</b>Alura</span><span>2024</span></li>
+        <li><span><b>Quality Assurance: plano de testes e gestão de bugs</b>Alura</span><span>2024</span></li>
+        <li><span><b>Do requisito à execução de testes</b>Eduzz</span><span>2024</span></li>
+        <li><span><b>Programação Front-End</b>{reprograma}</span><span>2023</span></li>
+        <li><span><b>O Poder do Futuro: desenvolvimento web</b>PretaLab</span><span>2023</span></li>
+        <li><span><b>Customer Experience Management</b>FIAP</span><span>2023</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contato aba" id="contato">
+  <button class="bug" style="left:8%;top:30px;color:#ffc928;--r:30deg" data-b="4" aria-label="Capturar bug"></button>
+  <div class="in papo">
+    <div class="foto"><img src="foto.jpg" width="640" height="640" alt="Amanda Moura sorrindo, de cabelo cacheado e camisa listrada"></div>
+    <div>
+      <h2>Bora conversar?</h2>
+      <p>Quer falar de qualidade, produto ou daquele bug que só aparece em produção? Me manda um oi.</p>
+      <div class="links">
+        <a href="https://wa.me/5584996915556?text=Oi%2C%20Amanda!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.400-4.800A9 9 0 1 1 7.900 19.700z"/><path d="M8.500 7.200c-.3 0-.6.1-.9.500-.4.400-.9 1-.9 2.200 0 1.300 1 2.600 1.100 2.800.1.200 1.900 3 4.700 4.100 2.300.9 2.800.7 3.300.7.500-.1 1.600-.7 1.900-1.300.2-.7.2-1.200.2-1.300-.1-.2-.3-.2-.5-.4l-1.900-.9c-.2-.1-.4-.1-.6.1l-.9 1.100c-.1.200-.3.200-.6.1-1.200-.5-2.200-1.200-3.100-2.700-.2-.3 0-.4.1-.6l.5-.7c.1-.2.1-.3 0-.5l-.8-2.100c-.2-.5-.5-.5-.7-.5z"/></svg><span>WhatsApp<span>Conversar agora</span></span></a>
+        <a href="https://www.linkedin.com/in/amanda-moura-dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM5.500 9.500V19h3V9.500zM7 5a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 7 5zM10.500 9.500V19h3v-5c0-1.300.6-2.200 1.700-2.200s1.600.9 1.600 2.200v5h3v-5.600c0-2.700-1.400-4.100-3.400-4.100-1.500 0-2.400.8-2.900 1.600V9.500z"/></svg><span>LinkedIn<span>amanda-moura-dev</span></span></a>
+        <a href="https://github.com/amanddmouraz" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg><span>GitHub<span>amanddmouraz</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Amanda Moura, ela/dela. Feito em Natal, RN.</footer>
+<div id="aviso" role="status"></div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  // Abas: cada uma tem endereço próprio (#skills, #contato...) e funciona com o botão voltar
+  const lista = $('#lista'), abas = [...lista.children], paineis = $$('.aba');
+  lista.setAttribute('role', 'tablist');
+  lista.setAttribute('aria-label', 'Seções');
+  abas.forEach(a => {
+    const id = a.hash.slice(1), painel = document.getElementById(id);
+    a.id = 'aba-' + id;
+    a.setAttribute('role', 'tab');
+    a.setAttribute('aria-controls', id);
+    painel.setAttribute('role', 'tabpanel');
+    painel.setAttribute('aria-labelledby', a.id);
+  });
+  const abrir = () => {
+    const atual = abas.find(a => a.hash === location.hash) || abas[0];
+    abas.forEach(a => {
+      const on = a === atual;
+      a.setAttribute('aria-selected', on);
+      a.tabIndex = on ? 0 : -1;
+      if (on) lista.scrollLeft = a.offsetLeft - lista.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2;
+    });
+    paineis.forEach(p => p.hidden = '#' + p.id !== atual.hash);
+    scrollTo(0, 0);
+  };
+  lista.addEventListener('keydown', e => {
+    const i = abas.indexOf(document.activeElement), n = abas.length;
+    const j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || j === undefined) return;
+    e.preventDefault();
+    abas[j].focus();
+    location.hash = abas[j].hash;
+  });
+  addEventListener('hashchange', abrir);
+  addEventListener('load', () => scrollTo(0, 0));
+  $('main').classList.add('abas');
+  abrir();
+
+  // Caça aos bugs: cada bug capturado mostra um recado
+  const recados = [
+    'Esse estava pegando sol. Tem mais quatro nas outras abas.',
+    'Teste exploratório é isso: olhar onde ninguém pediu.',
+    'Achado no meio das skills. Já pode abrir o card no Jira.',
+    'Esse estava tentando entrar no currículo.',
+    'Escondido na última aba, como todo bug que se preze.'
+  ];
+  const aviso = $('#aviso');
+  let achados = 0, some;
+  $$('.bug').forEach(b => {
+    b.type = 'button';
+    b.innerHTML = '<svg class="bicho" aria-hidden="true"><use href="#bug"/></svg><svg class="feito" aria-hidden="true" style="--r:0deg"><use href="#feito"/></svg>';
+    b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      b.classList.add('ok');
+      b.setAttribute('aria-label', 'Bug capturado');
+      achados++;
+      $('#placar').textContent = achados + '/5';
+      const t = document.createElement('b');
+      t.textContent = achados === 5 ? 'Todos os bugs capturados!' : 'Bug capturado!';
+      aviso.replaceChildren(t, achados === 5 ? 'Olho bom, hein? A gente ia se dar bem no mesmo time.' : recados[b.dataset.b]);
+      aviso.classList.add('on');
+      clearTimeout(some);
+      some = setTimeout(() => aviso.classList.remove('on'), 4500);
+    });
+  });
+
+  // Painel de skills
+  const itens = $$('.spec li'), total = $('#total'), prog = $('#prog'), rodar = $('#rodar');
+  const fim = () => { total.textContent = itens.length + ' skills passando'; prog.style.width = '100%'; rodar.disabled = false; };
+  fim();
+  rodar.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return fim();
+    rodar.disabled = true;
+    total.textContent = 'Rodando...';
+    prog.style.width = '0';
+    itens.forEach(i => i.classList.add('espera'));
+    let n = 0;
+    const passo = setInterval(() => {
+      itens[n++].classList.remove('espera');
+      prog.style.width = n / itens.length * 100 + '%';
+      if (n === itens.length) { clearInterval(passo); fim(); }
+    }, 70);
+  });
+}
+</script>
+</body>
+</html>
